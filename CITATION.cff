@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Thermal maximizers and strong multiplicativity for bosonic Gaussian channels"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/bosonic-schatten-norms"
+url: "https://ghoulrabbit.github.io/bosonic-schatten-norms/"
+preferred-citation:
+  type: report
+  title: "Thermal maximizers and strong multiplicativity for bosonic Gaussian channels"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0"

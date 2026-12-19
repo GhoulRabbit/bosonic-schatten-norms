@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal maximizers and strong multiplicativity for bosonic Gaussian channels · Zirun Nie</title>
+<meta name="description" content="Sharp Schatten norms of thermal attenuators and amplifiers. Conjecture V.4 across exponent two, including arbitrary completely positive partners, and the sharp one-mode composition bound for all interior exponents.">
+<meta name="citation_title" content="Thermal maximizers and strong multiplicativity for bosonic Gaussian channels">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/bosonic-schatten-norms/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/bosonic-schatten-norms/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Mathematical physics · Preprint 1.0</div>
+<h1>Thermal maximizers and strong multiplicativity for bosonic Gaussian channels</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/blob/v1.0/check.py">Exact tests</a>
+</nav>
+<h2>Can entanglement improve the norm of a multimode attenuator?</h2>
+<p>For 1 &lt; p ≤ 2 ≤ q &lt; ∞ with p &lt; q, the Schatten p to q norm of a tensor product of thermal optical channels is the product of the one-mode norms. A thermal state in each mode is optimal. This holds for distinct attenuators, amplifiers and additive noise channels, even with an arbitrary completely positive partner. In <a href="https://arxiv.org/abs/1803.02360">Conjecture V.4</a> the channels are identical. For that case <a href="https://arxiv.org/abs/2612.28990">Li's Theorem 1</a> implies the norm formula at all interior exponents. We give the deduction, including the answer to <a href="https://openquantumproblems.com/p/C18">C18</a>, separately. Our arbitrary-partner argument is independent of that theorem. The two same-side ranges for arbitrary partners remain open here.</p>
+<p>The proof gives a sharp two-weight hypercontractivity criterion. It extends the <a href="https://arxiv.org/abs/2610.28902">qubit transfer of Beigi and Mehrabi</a> to retain the auxiliary matrix algebra and uses a quadratic comparison for the weighted qubit norm.</p>
+<h2>Does an attenuator followed by an amplifier saturate the composition bound?</h2>
+<p>Yes for a nonzero transmissivity and every 1 &lt; p &lt; q &lt; ∞ in one mode. The maximizing temperatures determine the intermediate exponent in <a href="https://arxiv.org/abs/1610.09967">De Palma, Trevisan and Giovannetti, Proposition 6.1</a>. The two factors are simultaneously sharp. This also gives the one-mode noisy Gaussian maximizers beyond the quantum-limited case.</p>
+<h2 lang="zh">多模高斯信道的纠缠输入会胜过热态吗？</h2>
+<p lang="zh">输入与输出指数分别位于 2 两侧或有一端等于 2 时，乘积热态达到最优，允许不同的衰减器、放大器和加性噪声信道，也允许辅助系统。相同信道的张量幂结论已可由 Yonglong Li 的双线性定理推出。单模情形覆盖所有 1 &lt; p &lt; q &lt; ∞，并确定衰减后再放大的最佳中间指数。</p>
+<h2>Verification</h2>
+<p>Run <code>python check.py</code> with standard Python 3. The program checks rational identities in the reversal, the qubit comparison and the spin decomposition. The analytic proofs are in the paper. Compile <code>paper.tex</code> twice with XeLaTeX using Times New Roman and TeX Gyre Termes Math.</p>
+
+<footer>
+<p>Zirun Nie (2026). <cite>Thermal maximizers and strong multiplicativity for bosonic Gaussian channels</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0">https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0</a></p>
+<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite checks.</p>
+</footer></main></body></html>

@@ -1,0 +1,864 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\id}{id}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cp}{\mathcal B}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\newcommand{\wt}[2]{\|#1\|_{#2}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\argm}{m_*}
+\newcommand{\argn}{n_*}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Thermal maximizers and strong multiplicativity for bosonic Gaussian channels},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Thermal maximizers and strong multiplicativity\\
+for bosonic Gaussian channels\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For $1<p\le 2\le q<\infty$, $p<q$, we compute the Schatten
+$p\to q$ norm of any product of one-mode thermal attenuators,
+amplifiers and additive Gaussian noise channels. A product of thermal
+states attains the norm. Each factor is multiplicative even against
+an arbitrary completely positive map. The key estimate is an exact
+weighted hypercontractivity criterion with different thermal weights
+on the two sides. On a qubit, a quadratic comparison reduces the
+criterion to a single off-diagonal perturbation. A spin decomposition
+transfers the estimate to an oscillator while retaining an auxiliary
+matrix algebra. For one mode and all $1<p<q<\infty$, we also prove
+sharpness of the composition bound of De Palma, Trevisan and Giovannetti
+by matching the optimizing temperatures of its two factors. We
+distinguish the arbitrary-partner statement from the identical-mode
+norm formula implied by Li's recent sharp Young inequality.
+
+\section{A test for entangled inputs}
+
+Consider a beam splitter with transmissivity $3/5$ and vacuum in the
+unused port. Write $\E_{3/5}$ for the map from the input to the
+transmitted output. For input probabilities $(3/4)4^{-j}$ in the
+number basis, the output probabilities are $(5/6)6^{-j}$. Their
+$\ell^2$ norm divided by the input $\ell^{3/2}$ norm is
+\[
+                   C=\frac{\sqrt{5}\,7^{1/6}}{3}.
+\]
+The one-mode theorem of De Palma, Trevisan and Giovannetti
+\cite{DPT} and the scalar calculation below give this same upper
+bound for every input operator. Now allow an auxiliary system,
+send it through its own channel $\Omega$, and optimize jointly.
+An input is a matrix of operators on that system. Applying the
+one-mode estimate separately to its matrix entries loses control
+of the Schatten norms. We will show that the exact joint bound
+is still $C\|\Omega\|_{3/2\to 2}$, irrespective of the auxiliary
+dimension.
+
+Let $\F=\ell^2(\N_0)$ with number operator $N$ and annihilation
+operator $d$, where $d|j\rangle=\sqrt j\,|j-1\rangle$ for $j\ge1$
+and $d|0\rangle=0$. Put $W(z)=\exp(zd^*-\bar z d)$, $z\in\C$.
+For $k>0$ and $w\ge\max(0,k-1)$ we use the centered channel
+\begin{equation}\label{weyl}
+ \T_{k,w}^*(W(z))=e^{-(2w+1-k)|z|^2/2}W(\sqrt{k}z).
+\end{equation}
+Here $^*$ on a map denotes its trace adjoint. Thus the output mean
+photon number for an input of mean $m$ is $km+w$. The cases
+$\E_\lambda=\T_{\lambda,0}$ and $\A_g=\T_{g,g-1}$ give pure loss
+and quantum-limited amplification. In general
+$\T_{k,w}=\A_{1+w}\E_{k/(1+w)}$ by \eqref{weyl}.
+We exclude the identity $(k,w)=(1,0)$ when specifying an optimal
+temperature.
+
+For $0\le c<1$ and $m\ge0$ write
+\[
+ \tau_c=(1-c)c^N,\qquad M(c)=\frac{c}{1-c},\qquad
+ x(m)=\frac{m}{1+m},\qquad \omega_m=\tau_{x(m)}.
+\]
+In particular $\T_{k,w}(\omega_m)=\omega_{km+w}$. Let $S^r$ denote
+the Schatten class with norm $\|X\|_r=(\Tr|X|^r)^{1/r}$.
+We take induced norms over finite-rank inputs and use continuous
+extensions whenever the bound is finite. Set
+\[
+ H_r(m)=\|\omega_m\|_r=\big((1+m)^r-m^r\big)^{-1/r},\qquad
+ C_{p,q}(k,w)=\max_{m\ge0}\frac{H_q(km+w)}{H_p(m)}.
+\]
+
+\begin{theorem}\label{strong}
+Let $1<p\le 2\le q<\infty$ and $p<q$. For any finite list of
+channels \eqref{weyl} other than the identity, and any completely
+positive map $\Omega$ between finite matrix algebras,
+\begin{equation}\label{product}
+ \bigg\|\bigg(\bigotimes_{i=1}^s \T_{k_i,w_i}\bigg)\otimes\Omega
+ \bigg\|_{p\to q}
+ =\|\Omega\|_{p\to q}\prod_{i=1}^s C_{p,q}(k_i,w_i).
+\end{equation}
+The maximizing input can be taken to be a product of thermal
+states and a maximizer for $\Omega$. The norm identity also holds
+for a completely positive partner bounded from $S^p$ to $S^q$
+on separable Hilbert spaces.
+\end{theorem}
+
+For a single noisy channel we can remove the restriction on the
+position of $2$. Here is the corresponding statement for the
+factorization into quantum-limited channels.
+
+\begin{theorem}\label{single}
+For every $1<p<q<\infty$ and $\T_{k,w}$ as above,
+$\|\T_{k,w}\|_{p\to q}=C_{p,q}(k,w)$. More precisely, for
+$0<\lambda\le1$ and $g\ge1$,
+\begin{equation}\label{factor}
+ \|\A_g\E_\lambda\|_{p\to q}
+ =\inf_{1\le r\le\infty}
+       \|\A_g\|_{r\to q}\,\|\E_\lambda\|_{p\to r}.
+\end{equation}
+If $\lambda<1<g$, the infimum is attained at an explicitly
+specified $r\in(p,q)$.
+\end{theorem}
+
+Equation \eqref{factor} answers the question following
+\cite[Proposition 6.1]{DPT} in the interior exponent range.
+The identical-channel case of \cite[Conjecture V.4]{review}
+also follows for all interior exponents from Li's recent
+preprint \cite{Li}. In Section~\ref{extension} we make this
+implication explicit and deduce the sharp two-weight condition
+for tensor powers at all interior exponents. The new feature
+of \eqref{product} is the arbitrary partner. Its proof is
+independent of \cite{Li}. We leave the arbitrary-partner
+question open when $1<p<q<2$ or $2<p<q<\infty$. For $p=q$ the optimal
+norm follows from Frank and Lieb \cite{FL} by a different
+argument, with temperatures tending to infinity. At $p=1$
+the vacuum is optimal for these channels \cite{Holevo}.
+Our uniqueness assertion below concerns the optimizing mean
+within the centered thermal family. Displacing a maximizing
+input also gives a maximizer by covariance.
+
+We first match temperatures in \eqref{factor}. For
+\eqref{product} the main point is to reverse the channel at its
+optimal temperature. The resulting weighted problem has different
+input and output reference states. Its sharp constant is forced
+by testing one quadrature. To attain that constant, we combine
+King's block norm inequality \cite{King} with the qubit-to-oscillator
+transfer of Beigi and Mehrabi \cite{BM}. We give a version of the
+transfer with a completely positive partner, using the spin blocks
+of qubit local asymptotic normality \cite{GK}. Section~\ref{reversal}
+then identifies the equality in the quadrature test with the
+stationarity equation for the original norm.
+
+\section{Matching the two temperatures}
+
+The same equation will determine the optimizing temperature and
+the two reference states for the weighted estimate. Put
+\[
+ J_r(m)=M\big(x(m)^{r-1}\big),\qquad
+ L_r(m)=-\frac{d}{dm}\log H_r(m)=\frac1{1+m+J_r(m)}
+ \quad(r>1).
+\]
+The second identity follows by dividing
+$((1+m)^{r-1}-m^{r-1})/((1+m)^r-m^r)$ by equal powers of $1+m$.
+Write $\ell=1+w-k\ge0$ and $n=km+w$.
+
+\begin{lemma}\label{scalar}
+For $1<p<q<\infty$ and $(k,w)\ne(1,0)$ the equation
+\begin{equation}\label{critical}
+                  kJ_p(m)=\ell+J_q(n)
+\end{equation}
+has exactly one positive solution $\argm$. This is the unique
+maximizer in the definition of $C_{p,q}(k,w)$.
+\end{lemma}
+\begin{proof}
+The logarithmic derivative of the ratio is $L_p(m)-kL_q(n)$.
+Its sign is opposite to that of
+$F(m)=kJ_p(m)-\ell-J_q(km+w)$. At zero $F$ is strictly negative.
+At infinity $J_r(m)/m\to 1/(r-1)$, so $F$ tends to positive
+infinity. We show that every zero is an upward crossing.
+
+Set $B(t)=t(1+t)\log(1+1/t)$ for $t>0$. Differentiating
+$\log(1+1/J_r(t))=(r-1)\log(1+1/t)$ gives
+\[
+                        J_r'(t)=\frac{B(J_r(t))}{B(t)}.
+\]
+The function $B(t)/(1+t)$ is strictly increasing and $B(t)/t$
+is strictly decreasing. These facts follow from
+$1/(1+t)<\log(1+1/t)<1/t$. In particular $B$ is increasing.
+At a zero put $U=J_p(m)$ and $V=J_q(n)$. We have
+\[
+ n\ge km,\quad 1+n\ge k(1+m),\qquad
+ V\le kU,\quad 1+V\le k(1+U).
+\]
+If $k<1$, compare $B(n)$ at $km$ using $B(t)/t$ and
+$B(V)$ at $k(1+U)-1$ using $B(t)/(1+t)$. This gives
+$B(n)>kB(m)$ and $B(V)<kB(U)$. For $k>1$ use the other
+two inequalities, comparing at $k(1+m)-1$ and $kU$,
+respectively. For $k=1$ both strict comparisons follow from
+$w>0$. Therefore $F'(m)=k(B(U)/B(m)-B(V)/B(n))>0$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{single}]
+The pure factors have thermal maximizers for every interior
+pair by \cite[Theorems 4.1 and 5.1]{DPT}. If either factor
+is the identity, take $r=p$ for $\lambda=1$ or $r=q$ for $g=1$.
+For the two nontrivial factors take $k=g\lambda$, $w=g-1$,
+$m=\argm$, $z=\lambda m$ and $n=g(1+z)-1$. Define $r>1$ by
+\begin{equation}\label{rmatch}
+ J_r(z)=J_q(n)/g=\lambda(1+J_p(m))-1.
+\end{equation}
+The second equality is \eqref{critical}. The first fixes $r$
+uniquely since $r\mapsto J_r(z)$ decreases continuously from
+infinity to zero.
+
+For completeness, the functions
+\[
+          t\longmapsto\frac{1+J_s(t)}{t},\qquad
+          t\longmapsto\frac{J_s(t)}{1+t}
+\]
+are respectively strictly decreasing and strictly increasing
+for every $s>1$. In terms of $u=x(t)$ and $h=s-1$ they are
+$(1-u)/(u(1-u^h))$ and $u^h(1-u)/(1-u^h)$.
+The derivative signs follow from
+$u^h(1+h(1-u))<1$ and $h-(h+1)u+u^{h+1}>0$ on $(0,1)$.
+As $z<m$ and $z<n$, we obtain
+\[
+  1+J_p(z)>\lambda(1+J_p(m)),\qquad
+  J_q(z)<J_q(n)/g.
+\]
+Thus $p<r<q$. The two equalities in \eqref{rmatch} are precisely
+the stationarity conditions for $\E_\lambda$ at $m$ from $p$ to
+$r$, and for $\A_g$ at $z$ from $r$ to $q$.
+By Lemma~\ref{scalar} and the pure-factor theorem, the product
+of the two norms is
+\[
+          \frac{H_q(n)}{H_r(z)}\frac{H_r(z)}{H_p(m)}
+          =\frac{\|\A_g\E_\lambda(\omega_m)\|_q}{\|\omega_m\|_p}.
+\]
+Submultiplicativity at every $r$ completes the proof.
+\end{proof}
+
+In the opening example $m=1/3$ and $n=1/5$.
+Indeed $J_{3/2}(m)=1$ and $J_2(n)=1/5$, so \eqref{critical}
+reads $3/5=2/5+1/5$. In a product of modes the intermediate
+exponents in \eqref{rmatch} may differ. Even for identical
+modes that argument would require knowing both pure-factor
+product norms. We instead work with one estimate for the entire
+noisy channel.
+
+\section{The qubit comparison}
+
+For a faithful state $\rho$ and a bounded operator $X$, write
+\[
+ \Gamma_\rho(X)=\rho^{1/2}X\rho^{1/2},\qquad
+ \|X\|_{r,\rho}=\|\rho^{1/(2r)}X\rho^{1/(2r)}\|_r.
+\]
+We use the same notation with an auxiliary identity factor in
+the weight. The qubit corresponding to $\tau_c$ has state
+$\sigma_c=\diag(1,c)/(1+c)$ and polarization
+$\kappa_c=(1-c)/(1+c)$, for $0<c<1$. Define
+\[
+ \Delta_r(c)=M(c^{1/r})-M(c),\qquad K_r(c)=2\kappa_c\Delta_r(c).
+\]
+The two coefficients in the following estimate serve distinct
+purposes. The coefficient of the off-diagonal term will determine
+the sharp bound. The diagonal coefficient has enough slack that
+it imposes no further constraint.
+
+\begin{lemma}\label{tangent}
+For $X=\left(\begin{smallmatrix}u&z\\ \bar z&v\end{smallmatrix}\right)
+\ge0$, put $t=c^{1/r}$ and
+\[
+ P_{r,c}(X)=
+ \left(\frac{u+cv}{1+c}\right)^2+
+ F_r(c)(u-v)^2+K_r(c)|z|^2,\qquad
+ F_r(c)=\frac{t^2-c^2}{(1-t^2)(1+c)^2}.
+\]
+For $1<r\le2$ we have $\|X\|_{r,\sigma_c}^2\ge P_{r,c}(X)$ and
+$F_r(c)\ge K_r(c)^2/4$. For $2\le r<\infty$ both inequalities
+reverse.
+\end{lemma}
+\begin{proof}
+At fixed trace one, the squared Schatten norm of a positive
+two-by-two matrix $Y$ is a function of its determinant. With
+eigenvalue ratio $s\in[0,1]$ this function has argument
+$s/(1+s)^2$ and value $(1+s^r)^{2/r}/(1+s)^2$. Its derivative
+with respect to the argument is $-\beta_r(s)$, where
+\[
+ \beta_r(s)=2(1+s^r)^{2/r-1}\frac{1-s^{r-1}}{1-s}.
+\]
+On $(0,1)$ the sign of $(\log\beta_r)'$ is the sign of
+$1-s^{2r-2}-(r-1)s^{r-2}(1-s^2)$. Indeed the positive
+denominator is $(1+s^r)(1-s^{r-1})(1-s)$. Substituting
+$s=e^{-h}$ gives the sign of
+$\sinh((r-1)h)-(r-1)\sinh h$. Thus the function of the
+determinant is convex below two and concave above two.
+
+Restoring the trace by homogeneity, the tangent at ratio $t$
+is
+\[
+ (1+t^r)^{2/r-1}\frac{1-t^r}{1-t^2}(\Tr Y)^2
+                      -\beta_r(t)\det Y .
+\]
+Take $Y=\sigma_c^{1/(2r)}X\sigma_c^{1/(2r)}$. Expansion gives
+$P_{r,c}$, since $K_r(c)=2(t-c)/((1-t)(1+c))$.
+Finally $4F_r(c)/K_r(c)^2=(t+c)(1-t)/((t-c)(1+t))$
+is at least one exactly when $c\ge t^2$.
+\end{proof}
+
+Fix two ratios $a,b\in(0,1)$. A channel $\Psi$ carrying
+$\sigma_b$ to $\sigma_a$ will be used in the adjoint direction.
+For $s\in[0,1]$, define
+\[
+ D=\frac{a}{1+a}-s^2\frac b{1+b},\qquad U=1-s^2-D,\qquad
+ \Psi^*X=\begin{pmatrix}
+ (1-D)u+Dv & sz\\ s\bar z & Uu+(1-U)v
+ \end{pmatrix}.
+\]
+The formula is extended complex linearly. If $D,U\ge0$ it gives
+a unital completely positive map. The nontrivial two-by-two
+Choi block has determinant $(1-D)(1-U)-s^2=DU$.
+The weighted mean of the diagonal is preserved and the difference
+of diagonal entries is multiplied by $s^2$.
+
+\begin{proposition}\label{tensor}
+Let $1<p\le2\le q<\infty$, $D,U\ge0$ and
+$s^2 K_q(b)\le K_p(a)$. For every completely positive matrix map
+$\Omega$ and every $j\ge1$,
+\begin{equation}\label{qubits}
+ \|((\Psi^*)^{\otimes j}\otimes\Omega)X\|_{q,\sigma_b^{\otimes j}\otimes I}
+ \le \|\Omega\|_{p\to q}\,\|X\|_{p,\sigma_a^{\otimes j}\otimes I}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a positive qubit input the two applications of
+Lemma~\ref{tangent} give the one-site estimate, since
+\[
+ s^4F_q(b)\le s^4K_q(b)^2/4\le K_p(a)^2/4\le F_p(a).
+\]
+Undoing the weights yields a completely positive map
+$L=\Gamma_{\sigma_b^{1/q}}\Psi^*\Gamma_{\sigma_a^{-1/p}}$
+of norm at most one on positive inputs. It mixes diagonal entries
+with nonnegative coefficients and multiplies the off-diagonal
+entries by the same nonnegative scalar.
+
+We include the amplification step, following the block method
+of King \cite{King,KingHC}. For any completely positive matrix
+map the induced norm can be tested on positive inputs. Indeed,
+applying the map to the blocks of the positive matrix with
+diagonal $|Z^*|,|Z|$ and upper right block $Z$ bounds the
+output norm on $Z$ by the geometric mean of those on the two
+positive inputs. This follows by factoring the off-diagonal
+block through a contraction and applying Schatten H\"older.
+
+For a positive block matrix $Y=[Y_{ij}]_{i,j=1}^2$ put
+$C_r(Y)=[\|Y_{ij}\|_r]$. The same factorization gives
+$C_r(Y)\ge0$. By \cite[Theorem 1]{King},
+$\|C_p(Y)\|_p\le\|Y\|_p$ and $\|Y\|_q\le\|C_q(Y)\|_q$.
+The triangle inequality gives entrywise
+\[
+ C_q((L\otimes\Omega)Y)\ \le\ \|\Omega\|_{p\to q}\, L(C_p(Y)).
+\]
+The Schatten $q$ norm is increasing in each entry on the cone
+of positive two-by-two matrices with nonnegative entries.
+For instance, along a line segment in that cone the gradient
+of $\Tr Z^q$ is $qZ^{q-1}$, entrywise nonnegative by the
+two-eigenvalue formula. Consequently
+\[
+ \|(L\otimes\Omega)Y\|_q
+ \le\|\Omega\|_{p\to q}\,\|L(C_p(Y))\|_q
+ \le\|\Omega\|_{p\to q}\,\|Y\|_p .
+\]
+Iterate with the remaining factors included in $\Omega$, then
+restore the weights. This proves \eqref{qubits}.
+\end{proof}
+
+\section{Transfer with an auxiliary matrix algebra}\label{spin}
+
+We need a version of the weighted transfer in \cite[Theorem 5]{BM}
+that leaves a matrix factor untouched by the approximation. We
+give the argument because the norm on that factor changes from
+$p$ to $q$. Testing scalar matrix elements alone would lose the
+estimate.
+
+Use the pairing
+$\langle Y,X\rangle_\rho=\Tr(Y^*\Gamma_\rho X)$, with the
+ordinary trace pairing on any matrix factor. Write
+$\mathcal W$ for the finite linear span of Weyl operators.
+Two identities that fix our conventions are
+\begin{align}
+ \Tr(\tau_c W(z))&=\exp(-|z|^2/(2\kappa_c)),\nonumber\\
+ \langle W(v),W(z)\rangle_{\tau_c}
+ &=\exp\left(-\frac{|v|^2+|z|^2}{2\kappa_c}
+           +\frac{2\sqrt c}{1-c}\Re(\bar v z)\right).
+ \label{weylp}
+\end{align}
+To check them, normally order
+$W(z)=e^{-|z|^2/2}e^{zd^*}e^{-\bar z d}$. Summing its diagonal
+series uses $\Tr(\tau_c(d^*)^h d^h)=h!M(c)^h$.
+For the second identity move the first Weyl factor past
+$\tau_c^{1/2}$, which changes its ordered coefficients to
+$-v/\sqrt c,\sqrt c\,\bar v$. Commuting the middle exponentials
+contributes $e^{\sqrt c\,\bar v z}$, and the remaining trace
+contributes $e^{M(c)(z-v/\sqrt c)(\sqrt c\,\bar v-\bar z)}$.
+These computations hold termwise in the power series. The
+normally ordered sums are absolutely convergent by the same
+factorial identity with absolute values of the coefficients.
+
+Let $e=|0\rangle\langle1|$ on a qubit. For a positive integer
+$J$ lift a Weyl operator to
+\[
+ W_{c,J}(z)=
+ \left(\exp\frac{ze^*-\bar z e}{\sqrt{J\kappa_c}}\right)^{\otimes J}.
+\]
+For $X=\sum_i W(z_i)\otimes A_i$ let $X_{c,J}$ be the
+corresponding sum with the matrices $A_i$ unchanged.
+
+\begin{lemma}\label{spinnorm}
+For fixed finite matrices $A_i$ and $1\le r<\infty$,
+\[
+ \lim_{J\to\infty}\|X_{c,J}\|_{r,\sigma_c^{\otimes J}\otimes I}
+                       =\|X\|_{r,\tau_c\otimes I}.
+\]
+\end{lemma}
+\begin{proof}
+Use the standard spin decomposition as in \cite{GK}, writing
+$L$ for twice the spin. We recall the blocks explicitly.
+On each spin-$L/2$ summand, $0\le L\le J$, take a basis
+$|h\rangle$, $0\le h\le L$, from highest to lowest weight.
+The excitation number and collective raising of the excitation
+number are
+\[
+ (J-L)/2+h,\qquad
+ \sum_{i=1}^J e_i^*|h\rangle
+           =\sqrt{(h+1)(L-h)}\,|h+1\rangle .
+\]
+Here $e_i^*$ acts at site $i$ and the last vector maps to zero.
+These formulas also follow by decomposing into strings generated
+from $\ker\sum_i e_i$. The commutator of $\sum_i e_i$ with
+its adjoint is $J$ minus twice the excitation number. On a
+normalized highest vector with excitation $j$ the squared ladder
+coefficients are $(h+1)(J-2j-h)$ by induction. Each string
+reduces both collective operators, so repetition on orthogonal
+complements exhausts the space.
+
+On each copy the normalized restriction of the weight is
+$\rho_{c,L}=\diag(1,c,\ldots,c^L)/\sum_{h=0}^L c^h$.
+Choose a copy randomly with probability equal to its mass under
+$\sigma_c^{\otimes J}$. Conditional on that copy the number $h$
+has this truncated geometric law, so its expectation is at most
+$M(c)$. The unconditional excitation number is binomial with
+success probability $c/(1+c)$. Hence $L/J\to\kappa_c$ in
+probability. The $r$-th power of the norm on the left is exactly
+the average of the $r$-th powers of the block norms with these
+normalized weights. This follows by pulling the scalar mass of
+each copy out of the two fractional powers.
+
+Along any sequence with $L/J\to\kappa_c$, embed the block into
+$\F$ by its indicated basis. The collective creation operator
+divided by $\sqrt{J\kappa_c}$ converges on finite number vectors
+to $d^*$, and its adjoint converges there to $d$. The exponentials
+converge strongly to $W(z)$. Indeed, the norm of the $j$-th
+power of the exponent on $|h\rangle$ is bounded by
+$(2|z|/\sqrt{\kappa_c})^j\sqrt{(h+j)!/h!}$ uniformly in $L,J$.
+Divide by $j!$ and sum, then use unitarity to pass to all
+vectors. We extend the generators by zero off their blocks.
+
+The powers $\rho_{c,L}^{1/(2r)}$ extended by zero converge to
+$\tau_c^{1/(2r)}$ in $S^{2r}$ by geometric summation. H\"older
+allows replacement of both outside factors by their limits.
+Between fixed factors in $S^{2r}$, uniformly bounded strong
+convergence gives convergence in $S^r$ by finite-rank approximation.
+This works unchanged with the fixed matrix factors. The block
+norms are uniformly bounded by $\sum_i\|A_i\|_r$, so the averages
+converge as well.
+\end{proof}
+
+Let $\Phi=\T_{\lambda,v_0}$ send $\tau_b$ to $\tau_a$, so that
+$M(a)=\lambda M(b)+v_0$. Choose
+\begin{equation}\label{param}
+ s^2=\lambda\kappa_a/\kappa_b,\qquad
+ D=\kappa_a v_0,\qquad U=\kappa_a(1+v_0-\lambda).
+\end{equation}
+These agree with the qubit parameters above because
+$\kappa_a^{-1}=\lambda\kappa_b^{-1}+2v_0+1-\lambda$.
+In particular $D,U\ge0$ and $D+U=1-s^2$.
+
+\begin{lemma}\label{spinpair}
+For $X,Y$ in $\mathcal W$ with matrix coefficients of the
+appropriate sizes,
+\[
+ \lim_{J\to\infty}
+ \langle Y_{b,J},((\Psi^*)^{\otimes J}\otimes\Omega)X_{a,J}
+     \rangle_{\sigma_b^{\otimes J}\otimes I}
+     =\langle Y,(\Phi^*\otimes\Omega)X\rangle_{\tau_b\otimes I}.
+\]
+\end{lemma}
+\begin{proof}
+By linearity we may take $X=W(z),\,Y=W(v)$ and omit the
+common matrix pairing. The left side before taking the limit
+is the $J$-th power of a single-qubit pairing. Its first-order
+term in $J^{-1/2}$ vanishes. The two squares in the exponential
+series are scalar, while $\Psi^*(e)=se$ and
+$\Gamma_{\sigma_b}(e)=\sqrt b\,e/(1+b)$. The pairing is therefore
+\[
+ 1+\frac1J\left(
+ -\frac{|z|^2}{2\kappa_a}-\frac{|v|^2}{2\kappa_b}
+ +\frac{2s\sqrt b\,\Re(\bar v z)}
+ {(1+b)\sqrt{\kappa_a\kappa_b}}\right)+O(J^{-3/2}).
+\]
+By \eqref{param} the cross coefficient is
+$2\sqrt{\lambda b}/(1-b)$. Exponentiating gives
+\eqref{weylp} with the action \eqref{weyl} on $W(z)$.
+\end{proof}
+
+\section{Sharp hypercontractivity with moving thermal references}
+
+\begin{theorem}\label{weighted}
+Let $\Phi=\T_{\lambda,v_0}$ carry $\tau_b$ to $\tau_a$ with
+$0<a,b<1$. If $1<p\le2\le q<\infty$, the inequality
+\begin{equation}\label{weightedineq}
+ \|(\Phi^*\otimes\Omega)X\|_{q,\tau_b\otimes I}
+ \le \|\Omega\|_{p\to q}\,\|X\|_{p,\tau_a\otimes I}
+\end{equation}
+holds for every completely positive matrix map $\Omega$ and
+bounded $X$ if and only if
+\begin{equation}\label{threshold}
+                     \lambda\Delta_q(b)\le\Delta_p(a).
+\end{equation}
+Necessity already holds with a scalar partner, for arbitrary
+$1<p,q<\infty$.
+\end{theorem}
+\begin{proof}
+Under \eqref{param}, condition \eqref{threshold} is exactly
+$s^2K_q(b)\le K_p(a)$. Pair \eqref{qubits} with $Y_{b,J}$
+using the weighted H\"older inequality, then pass to the
+limit by Lemmas~\ref{spinnorm} and~\ref{spinpair}. For Weyl
+sums with matrix coefficients this gives
+\begin{equation}\label{bilin}
+ |\langle Y,(\Phi^*\otimes\Omega) X\rangle_{\tau_b\otimes I}|
+ \le \|\Omega\|_{p\to q}\,\|Y\|_{q',\tau_b\otimes I}
+                           \|X\|_{p,\tau_a\otimes I},
+ \qquad q'=\frac q{q-1}.
+\end{equation}
+The Weyl span is a unital $*$-algebra acting irreducibly.
+Indeed in the Schr\"odinger representation its commutant must
+commute with all modulations and translations, hence consists
+of scalars. By Kaplansky density every bounded matrix-valued
+operator admits uniformly bounded strong approximants from
+this span. Weighted norms converge by the two outside factors
+as in Lemma~\ref{spinnorm}. The pairing is separately ultraweakly
+continuous by normality. Taking these limits successively proves
+\eqref{bilin} for all bounded $X,Y$. Since finite number matrices
+are in the range of sandwiching by $\tau_b^{1/(2q')}$ and are
+dense in $S^{q'}$, duality gives \eqref{weightedineq}.
+
+For necessity, let $Q_R$ be the compression of $d+d^*$ to
+levels $0,\ldots,R$, extended by zero. For fixed $R$ we have
+\begin{align}
+ \|I+\epsilon Q_R\|_{r,\tau_c}^{\,2}
+ &=1+2\epsilon^2\,\frac{t(1-t^{r-1})}{1-t}
+       \sum_{j=0}^{R-1}(j+1)(1-c)c^j+o_R(\epsilon^2),
+       \qquad t=c^{1/r}.\label{hessian}
+\end{align}
+To see this, put $u_j=((1-c)c^j)^{1/r}$. A neighboring pair
+in the sandwiched perturbation has squared off-diagonal entry
+$(j+1)u_j u_{j+1}$. At second order the two eigenvalues shift
+by this entry divided by $u_j-u_{j+1}$, with opposite signs.
+For the trace of the $r$-th power the resulting coefficient
+is multiplied by $r(u_j^{r-1}-u_{j+1}^{r-1})$.
+There is no linear term. Taking the $2/r$ power gives
+\eqref{hessian}. Its quadratic coefficient tends to
+$2\Delta_r(c)$.
+
+The mixed coefficient satisfies
+\begin{equation}\label{mixed}
+ \lim_{R\to\infty}\langle Q_R,\Phi^*Q_R\rangle_{\tau_b}
+ =2\sqrt{\lambda}\,\frac{\sqrt b}{1-b}.
+\end{equation}
+Here are details justifying the use of the unbounded quadrature.
+The form $\langle Y,\Phi^*X\rangle_{\tau_b}$ is bounded in
+absolute value by
+$(\Tr\tau_b Y^*Y)^{1/2}(\Tr\tau_a XX^*)^{1/2}$, by
+Hilbert--Schmidt Cauchy--Schwarz and the unital Schwarz
+inequality. Thus one may take limits in the two indicated
+mean-square norms. Both the cutoffs and the self-adjoint
+differences $(W(it)-W(-it))/(2it)$ converge in these norms
+to the quadrature. For the differences this follows from
+$|\sin(tu)/t|\le |u|$ and finite thermal second moment.
+For the cutoffs it follows by summing the geometric tail.
+Differentiating the two Weyl variables in \eqref{weylp}
+and \eqref{weyl} now gives \eqref{mixed}.
+
+Apply \eqref{bilin} with the scalar identity partner,
+$X=I+\epsilon uQ_R$, $Y=I+\epsilon vQ_R$, $u,v$ real.
+Both first-order terms vanish since the two references are
+thermal. Compare second-order terms first and let $R$ grow
+afterwards. The resulting inequality is
+\[
+  2uv\frac{\sqrt{\lambda b}}{1-b}
+        \le u^2\Delta_p(a)+v^2\Delta_{q'}(b).
+\]
+Its discriminant gives \eqref{threshold}, using
+$\Delta_q(b)\Delta_{q'}(b)=b/(1-b)^2$, which follows from
+$b^{1/q}b^{1/q'}=b$.
+\end{proof}
+
+\section{Reversing the channel at the optimal temperature}\label{reversal}
+
+We record the reversal explicitly to keep the change of norm
+separate from the change of physical channel. For a thermal
+input this is the Gaussian Petz map of \cite{Petz}.
+
+\begin{lemma}\label{reverse}
+Let $m>0$, $n=km+w$ and set
+\[
+ \lambda=k\,\frac{m(1+m)}{n(1+n)},\qquad v_0=m-\lambda n.
+\]
+Then $\Phi=\T_{\lambda,v_0}$ is a channel and for bounded $X$
+\begin{equation}\label{reverseid}
+           \T_{k,w}(\Gamma_{\omega_m} X)
+                       =\Gamma_{\omega_n}(\Phi^*X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $v_0=m(1+w-k)/(1+n)$ and
+$1+v_0-\lambda=(1+m)w/n$, both nonnegative. To verify
+\eqref{reverseid}, take $X=W(z)$ and test against $W(v)^*$.
+On the left use \eqref{weyl} on the test operator, then
+\eqref{weylp} with weight $\omega_m$. On the right use
+\eqref{weyl} on $X$ and \eqref{weylp} with weight $\omega_n$.
+The pure terms in both exponents are
+$-(m+1/2)|z|^2-(n+1/2)|v|^2$. The coefficients of
+$\Re(\bar v z)$ coincide because
+$k m(1+m)=\lambda n(1+n)$. Normality and density give the claim.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{strong}]
+Take $m=\argm$, $n=\argn=km+w$ and set
+\[
+        x=x(m),\quad y=x(n),\quad a=x^p,\quad b=y^q .
+\]
+The two weights needed in \eqref{weightedineq} are the normalized
+powers of the physical input and output. The identity
+\[
+        \Delta_r(x(t)^r)=t-M(x(t)^r)=t(1+t)L_r(t)
+\]
+follows by substitution. Thus the critical point condition
+$L_p(m)=k L_q(n)$ gives
+\begin{equation}\label{both}
+ \Delta_p(a)=\lambda\Delta_q(b),\qquad
+ M(a)=\lambda M(b)+v_0 .
+\end{equation}
+Indeed, the second equality follows from the first by subtracting
+$m-M(a)=\lambda(n-M(b))$ from $m=\lambda n+v_0$.
+The same scalar equation therefore makes the reversed map carry
+the correct weights and places it exactly at the sharp threshold.
+
+For a finite-dimensional partner put
+$Y=(\Gamma_{\omega_m}\otimes\id)X$. Since
+$\omega_m^p=H_p(m)^p\tau_a$ and $\omega_n^q=H_q(n)^q\tau_b$,
+Lemma~\ref{reverse} and \thmref{weighted} give
+\begin{align*}
+ \|(\T_{k,w}\otimes\Omega)Y\|_q
+ &= H_q(n)\,\|(\Phi^*\otimes\Omega)X\|_{q,\tau_b\otimes I}\\
+ &\le H_q(n)\,\|\Omega\|_{p\to q}\,\|X\|_{p,\tau_a\otimes I}\\
+ &= C_{p,q}(k,w)\,\|\Omega\|_{p\to q}\,\|Y\|_p .
+\end{align*}
+Every input with finite number support has this form.
+Truncations in the number basis converge in $S^p$ and, for
+trace-class inputs, also in trace norm. Thus the extension
+agrees with the original channel on trace-class operators.
+A product input gives the reverse inequality.
+
+Finally compress the input and output of an arbitrary completely
+positive bounded partner to finite-dimensional subspaces. The
+compressed norm is at most $\|\Omega\|_{p\to q}$ by the ideal
+property. For inputs of finite tensor support, let the output
+subspaces increase to the whole partner space. Each output block
+converges in $S^q$, so the bound passes to the limit on finite
+sums of elementary tensors and then by density. Positivity at
+each matrix level passes to this extension by the same argument.
+The reverse bound follows by product tests approaching the norm
+of the partner. Iterating with the remaining channels as the
+partner gives \eqref{product}.
+\end{proof}
+
+For example, one may combine the opening loss channel with an
+amplifier of any gain and a finite-dimensional noisy memory.
+The optimal temperature for each optical mode is determined
+separately by \eqref{critical} even though the optimization
+allows joint inputs on all three systems. The proof uses the
+position of two only in Lemma~\ref{tangent} and the direction
+of the block norm comparisons. If both exponents are below two,
+the comparison on the output has the opposite direction from
+the one required in Proposition~\ref{tensor}.
+
+\section{Identical modes and the sharp Young inequality}\label{extension}
+
+There is a useful distinction between tensor powers and a tensor
+product with a free choice of the second map. The following deduction
+for tensor powers uses the sharp Young inequality stated by Li
+\cite[Theorem 1]{Li}, posted on 17 December 2026. We give the
+deduction separately to make the dependence precise.
+
+\begin{corollary}\label{li}
+Assume \cite[Theorem 1]{Li}. For $1<p<q<\infty$ and $j\ge1$
+we have $\|\T_{k,w}^{\otimes j}\|_{p\to q}=C_{p,q}(k,w)^j$.
+For $\Phi$ and $a,b$ as in \thmref{weighted}, the inequality
+\[
+ \|(\Phi^*)^{\otimes j}X\|_{q,\tau_b^{\otimes j}}\le
+                  \|X\|_{p,\tau_a^{\otimes j}}
+\]
+holds for all bounded $X$ exactly under condition \eqref{threshold}.
+For $j=1$ both statements hold independently of \cite{Li}.
+\end{corollary}
+\begin{proof}
+Use the orders $(p,1,q)$ in Li's bilinear estimate. The strict
+condition there reads $1/p-1/q>0$. For input means $m,f$ the
+thermal ratio to optimize is
+\[
+       \frac{H_q(km+|1-k|f+\max(0,k-1))}{H_p(m)H_1(f)} .
+\]
+Here $H_1(f)=1$ and the numerator decreases with $f$, so
+$f=0$ suffices. Fixing the second input to be the vacuum
+gives exactly the desired pure loss or amplifier bound.
+For a noisy channel use the same intermediate exponent
+\eqref{rmatch} in all modes. The factor norms multiply with
+equality on the product input from Section~2. This includes
+additive noise at $k=1$. In one mode the argument needs only
+\thmref{single}.
+
+For the weighted assertion, testing a single factor proves
+necessity by \thmref{weighted}. Suppose \eqref{threshold}
+holds. Choose $Q\ge q$ by
+$\lambda\Delta_Q(b)=\Delta_p(a)$. This is possible because
+$\Delta_Q(b)$ is continuous and strictly increasing to infinity.
+Set $m=M(a^{1/p})$, $n=M(b^{1/Q})$. As
+$M(a)=\lambda M(b)+v_0$, we have $m=\lambda n+v_0$.
+Reverse $\Phi$ at mean $n$ by Lemma~\ref{reverse}. The reverse
+channel has parameters
+\[
+          k=\lambda\frac{n(1+n)}{m(1+m)},\qquad w=n-km .
+\]
+It carries $\omega_m$ to $\omega_n$ and its reversal is $\Phi$.
+The equality defining $Q$ gives $L_p(m)=kL_Q(n)$, so
+Lemma~\ref{scalar} identifies $m$ as the optimal mean.
+The identity channel is excluded here since it would require
+$a=b$, $\lambda=1$ and $\Delta_p(a)=\Delta_Q(a)$ with $Q>p$.
+Insert $(\Gamma_{\omega_m})^{\otimes j}X$ into the norm bound
+just proved with exponents $p,Q$. Equation \eqref{reverseid}
+cancels the thermal norm factors exactly as in Section~6,
+giving the desired contraction at $Q$. Finally
+$\|Z\|_{q,\rho}\le\|Z\|_{Q,\rho}$ by H\"older with the two
+additional powers $\rho^{(1/q-1/Q)/2}$.
+\end{proof}
+
+In the fixed-reference case $a=b$, the largest allowed gain
+is therefore $\Delta_p(a)/\Delta_q(a)$. The argument above
+fixes a vacuum in a second input of a convolution. In
+\eqref{product} the auxiliary map acts on part
+of a joint input and is itself unrestricted.
+
+\section{Verification of the coefficients}
+
+The accompanying program \texttt{check.py} uses rational arithmetic.
+It takes $x=u^2$, $p\in\{3/2,2\}$ and integer $q$ with $p<q$,
+so that $x^p$ and $y^q$ are rational for rational $u,y$.
+It chooses $k=(1+n+J_q(n))/(1+m+J_p(m))$ and $w=n-km$,
+discarding inadmissible channels and the identity. On the resulting
+1,649 cases the program checks the two reversal parameters,
+the threshold equality, the coefficients of the qubit tangent
+and the direction of both comparisons. Independently it checks
+the excitation multiplicities and normalized weights of the spin
+decomposition for $1\le J\le21$ at 27 ratios. These finite
+checks concern the formulas. The infinite-dimensional bounds
+follow from the preceding arguments.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit
+proofs and reproducible checks. Astra, an OpenAI Codex assistant,
+selected the problem, studied the literature, developed the
+temperature matching, qubit comparison and transfer proofs,
+and wrote the manuscript and verification program.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BM}
+S. Beigi and H. Mehrabi,
+\emph{From qubit tensorization to Gaussian optimizers in bosonic
+systems}, \href{https://arxiv.org/abs/2610.28902}{arXiv:2610.28902}
+(2026).
+
+\bibitem{DPT}
+G. De Palma, D. Trevisan and V. Giovannetti,
+\emph{The one-mode quantum-limited Gaussian attenuator and amplifier
+have Gaussian maximizers}, Ann. Henri Poincar\'e \textbf{19}
+(2018), 2919--2953.
+\href{https://arxiv.org/abs/1610.09967}{arXiv:1610.09967}.
+
+\bibitem{review}
+G. De Palma, D. Trevisan, V. Giovannetti and L. Ambrosio,
+\emph{Gaussian optimizers for entropic inequalities in quantum
+information}, J. Math. Phys. \textbf{59} (2018), 081101.
+\href{https://arxiv.org/abs/1803.02360}{arXiv:1803.02360}.
+
+\bibitem{FL}
+R. L. Frank and E. H. Lieb,
+\emph{Norms of quantum Gaussian multi-mode channels},
+J. Math. Phys. \textbf{58} (2017), 062204.
+\href{https://arxiv.org/abs/1704.08720}{arXiv:1704.08720}.
+
+\bibitem{GK}
+M. Gu\c t\u a and J. Kahn, \emph{Local asymptotic normality
+for qubit states}, Phys. Rev. A \textbf{73} (2006), 052108.
+\href{https://arxiv.org/abs/quant-ph/0512075}{arXiv:quant-ph/0512075}.
+
+\bibitem{Holevo}
+A. S. Holevo, \emph{Gaussian optimizers and the additivity problem
+in quantum information theory},
+\href{https://arxiv.org/abs/1501.00652}{arXiv:1501.00652} (2015).
+
+\bibitem{King}
+C. King, \emph{Inequalities for trace norms of $2\times 2$ block
+matrices}, Comm. Math. Phys. \textbf{242} (2003), 531--545.
+\href{https://arxiv.org/abs/quant-ph/0302069}{arXiv:quant-ph/0302069v2}.
+
+\bibitem{KingHC}
+C. King, \emph{Hypercontractivity for semigroups of unital qubit
+channels}, \href{https://arxiv.org/abs/1210.8412}{arXiv:1210.8412}
+(2012).
+
+\bibitem{Petz}
+L. Lami, S. Das and M. M. Wilde,
+\emph{Approximate reversal of quantum Gaussian dynamics},
+\href{https://arxiv.org/abs/1702.04737}{arXiv:1702.04737} (2017).
+
+\bibitem{Li}
+Y. Li, \emph{The sharp quantum Young inequality for bosonic
+convolution}, \href{https://arxiv.org/abs/2612.28990}{arXiv:2612.28990v1}
+(17 December 2026).
+\end{thebibliography}
+\end{document}
