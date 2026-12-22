@@ -1,0 +1,13 @@
+loss 3
+amplification 2
+additive 29
+thermal loss 715
+thermal amplification 900
+spin decompositions 567
+All exact checks passed.
+weight pairs, order two, u=1/t, u=t, regular small-order: 2520 72 136 136 952
+Coupled Gram tests: 216 largest eigenvalue: 0.86682102
+Paired boundary test: 0.01 largest eigenvalue: 0.9801
+Paired boundary test: 0.0001 largest eigenvalue: 0.99980001
+Paired boundary test: 1e-06 largest eigenvalue: 0.999998000001
+48 regularized Choi, 48 weighted adjoint, 24 two-mode ladder tests
