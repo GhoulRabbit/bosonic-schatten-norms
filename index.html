@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermal maximizers and strong multiplicativity for bosonic Gaussian channels · Zirun Nie</title>
-<meta name="description" content="Uniqueness of Gaussian maximizers up to displacement at interior orders p below q with invertible linear part and positive definite real noise, including quantum-limited attenuators and amplifiers. Strong multiplicativity of bosonic Gaussian channels at all Schatten orders.">
+<meta name="description" content="All maximizers and exact attainment criteria for finite-mode bosonic Gaussian channels at strictly increasing Schatten orders. Singular noise, arbitrary gains, equal-order rigidity and sharp stability.">
 <meta name="citation_title" content="Thermal maximizers and strong multiplicativity for bosonic Gaussian channels">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/19">
@@ -33,25 +33,26 @@ footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;pad
 li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
 code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Thermal maximizers and strong multiplicativity for bosonic Gaussian channels","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Qiuzhen College, Tsinghua University"}},"url":"https://ghoulrabbit.github.io/bosonic-schatten-norms/","version":"3.0","datePublished":"2026-12-19","dateModified":"2026-12-27","description":"Uniqueness of Gaussian maximizers up to displacement at interior orders p below q with invertible linear part and positive definite real noise, including quantum-limited attenuators and amplifiers. Strong multiplicativity of bosonic Gaussian channels at all Schatten orders.","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/bosonic-schatten-norms/paper.pdf","encodingFormat":"application/pdf"},"keywords":["bosonic Gaussian channel","Gaussian optimizer conjecture","Schatten p to q norm","strong multiplicativity","minimum output entropy","C18","Conjecture V.4","hypercontractivity ribbon","玻色高斯信道","最小输出熵可加性"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","name":"Thermal maximizers and strong multiplicativity for bosonic Gaussian channels","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"CollegeOrUniversity","name":"Qiuzhen College, Tsinghua University"}},"url":"https://ghoulrabbit.github.io/bosonic-schatten-norms/","version":"4.0","datePublished":"2026-12-19","dateModified":"2026-12-27","description":"All maximizers and exact attainment criteria for finite-mode bosonic Gaussian channels at strictly increasing Schatten orders. Singular noise, arbitrary gains, equal-order rigidity and sharp stability.","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/bosonic-schatten-norms/paper.pdf","encodingFormat":"application/pdf"},"keywords":["bosonic Gaussian channel","Gaussian optimizer conjecture","Schatten p to q norm","strong multiplicativity","minimum output entropy","C18","Conjecture V.4","hypercontractivity ribbon","玻色高斯信道","最小输出熵可加性"]}</script>
 </head>
 <body><main>
 <header>
-<div class="series">Quantum information theory · Preprint 3.0</div>
+<div class="series">Quantum information theory · Preprint 4.0</div>
 <h1>Thermal maximizers and strong multiplicativity for bosonic Gaussian channels</h1>
 <p>Zirun Nie · Qiuzhen College, Tsinghua University<br>27 December 2026</p>
 </header>
 <nav aria-label="Paper and verification">
 <a href="paper.pdf">Read the paper</a>
 <a href="paper.tex">Source</a>
-<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v3.0">Version 3.0</a>
-<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/blob/v3.0/lean/README.md">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v4.0">Version 4.0</a>
+<a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/blob/v4.0/lean/README.md">Lean proofs</a>
 <a href="checks.txt">Formula checks</a>
 </nav>
-<h2>Uniqueness up to displacement</h2>
+<h2>Attainment and sharp stability</h2>
 <p>Which inputs attain the Schatten norm of a bosonic Gaussian channel?</p>
-<p>For 1 &lt; p &lt; q &lt; ∞, assume the channel has an invertible linear part and a positive definite real noise covariance. The maximizing states are exactly the displacements of a unique centered Gaussian state. With any nonzero completely positive matrix map as partner, every maximizing operator is a tensor product of a displaced Gaussian and a maximizer for the partner. There is no energy constraint.</p>
-<p>Theorem 1.3 covers the uncertainty about equality in <a href="https://openquantumproblems.com/p/C18">C18</a>, including the one-mode quantum-limited attenuator and amplifier.</p>
+<p>For 1 ≤ p &lt; q ≤ ∞ the norm is finite and attained exactly under two conditions. The real noise kernel is symplectic. The gain kernel is zero for p &gt; 1 and symplectic for p = 1. In suitable coordinates every maximizing state is a tensor product of an arbitrary state on discarded modes, a pure state on identity modes and a displacement of one centered Gaussian state on the rest.</p>
+<p>With injective gain and positive definite real noise, all joint maximizers factor even with an arbitrary nonzero bounded completely positive map between separable trace classes of finite induced norm. Maximizing sequences are compact up to displacements and passage to a subsequence for matrix partners. For the channel alone the norm deficit controls distance to the optimal orbit with sharp power max(2,p). At equal orders 1 &lt; p = q &lt; ∞, nonzero attainment occurs precisely for reversible transmission of the whole input.</p>
+<p>Theorem 1.3 includes the families in <a href="https://openquantumproblems.com/p/C18">C18</a>. The general norm and product formulas are also in <a href="https://github.com/wrenaquila7-sys/papers/blob/3fde78966036f825233eda3e36d8ea138c38f40d/papers/new-gaussian-channel-norms/main.pdf">Aquila</a>. Earlier equality results include <a href="https://doi.org/10.5281/zenodo.25509995">Yu</a>. <a href="paper.pdf#page=7">Table 1</a> compares the scopes.</p>
 <h2>Optimal values and tensor products</h2>
 <p>Can entangling the input of a bosonic Gaussian channel with that of a second channel increase the joint Schatten norm ratio? We prove that product inputs suffice, even if the second map is an arbitrary nonzero bounded completely positive map between trace classes on separable Hilbert spaces.</p>
 <p>For every finite-mode bosonic Gaussian channel Φ and every 1 ≤ p, q ≤ ∞, the supremum of the output q-norm divided by the input p-norm can be taken over Gaussian states. When p = 1, pure Gaussian states suffice. There is no energy constraint and a supremum need not be attained.</p>
@@ -62,28 +63,38 @@ code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px
 <p>The comparison for reciprocal secants is due to <a href="https://arxiv.org/abs/2612.28990">Yonglong Li, Theorem 7</a>. His convolution inequality also gives the identical-channel case of <a href="https://arxiv.org/abs/1803.02360">De Palma et al., Conjecture V.4</a>, discussed in <a href="https://openquantumproblems.com/p/C18">C18</a>. At p = 1, <a href="https://arxiv.org/abs/2611.33955">Gao and Adesso</a> proved Gaussian optimality and multiplicativity for pairs of Gaussian channels.</p>
 <h2>Contents</h2>
 <ul>
-<li><a href="paper.pdf#page=2">Gaussian optimization, products and entropy</a> <span>p. 2</span></li>
-<li><a href="paper.pdf#page=3">All maximizing inputs</a> <span>p. 3</span></li>
-<li><a href="paper.pdf#page=5">Gaussian coordinates and maximizers</a> <span>p. 5</span></li>
-<li><a href="paper.pdf#page=7">Comparison of four weights</a> <span>p. 7</span></li>
-<li><a href="paper.pdf#page=10">The second variation</a> <span>p. 10</span></li>
-<li><a href="paper.pdf#page=12">Factorization in the faithful case</a> <span>p. 12</span></li>
-<li><a href="paper.pdf#page=17">Channel norms and minimum output entropy</a> <span>p. 17</span></li>
-<li><a href="paper.pdf#page=19">Weighted Hölder inequalities</a> <span>p. 19</span></li>
-<li><a href="paper.pdf#page=22">Maps preserving Gaussian rays</a> <span>p. 22</span></li>
-<li><a href="paper.pdf#page=24">Thermal inputs and optimal intermediate exponents</a> <span>p. 24</span></li>
-<li><a href="paper.pdf#page=27">Equality for Gaussian channels with positive real noise</a> <span>p. 27</span></li>
-<li><a href="paper.pdf#page=29">Photon tails</a> <span>p. 29</span></li>
-<li><a href="paper.pdf#page=31">Simultaneous equality in the mode space</a> <span>p. 31</span></li>
-<li><a href="paper.pdf#page=35">The polar factor</a> <span>p. 35</span></li>
-<li><a href="paper.pdf#page=36">Formalization and numerical checks</a> <span>p. 36</span></li>
-<li><a href="paper.pdf#page=37">Independent proof by a qubit approximation</a> <span>p. 37</span></li>
+<li><a href="paper.pdf#page=2">Norms, products and minimum output entropy</a> <span>p. 2</span></li>
+<li><a href="paper.pdf#page=3">Joint maximizers for positive real noise</a> <span>p. 3</span></li>
+<li><a href="paper.pdf#page=4">Attainment for singular noise</a> <span>p. 4</span></li>
+<li><a href="paper.pdf#page=5">Gaussian kernel inequality</a> <span>p. 5</span></li>
+<li><a href="paper.pdf#page=7">Comparison with earlier results</a> <span>p. 7</span></li>
+<li><a href="paper.pdf#page=8">Gaussian coordinates</a> <span>p. 8</span></li>
+<li><a href="paper.pdf#page=10">Reciprocal secants and row inequalities</a> <span>p. 10</span></li>
+<li><a href="paper.pdf#page=13">Second variation</a> <span>p. 13</span></li>
+<li><a href="paper.pdf#page=14">Factorization for faithful kernels</a> <span>p. 14</span></li>
+<li><a href="paper.pdf#page=18">Limiting cases</a> <span>p. 18</span></li>
+<li><a href="paper.pdf#page=20">Gaussian maps and minimum output entropy</a> <span>p. 20</span></li>
+<li><a href="paper.pdf#page=22">Weighted inequalities and covariance order</a> <span>p. 22</span></li>
+<li><a href="paper.pdf#page=25">Maps preserving Gaussian rays</a> <span>p. 25</span></li>
+<li><a href="paper.pdf#page=27">Thermal maximizers</a> <span>p. 27</span></li>
+<li><a href="paper.pdf#page=30">Interior equality</a> <span>p. 30</span></li>
+<li><a href="paper.pdf#page=36">Photon estimates with a separable partner</a> <span>p. 36</span></li>
+<li><a href="paper.pdf#page=43">Compactness modulo displacements</a> <span>p. 43</span></li>
+<li><a href="paper.pdf#page=45">Trace and operator norm endpoints</a> <span>p. 45</span></li>
+<li><a href="paper.pdf#page=54">Transmitted observables and singular noise</a> <span>p. 54</span></li>
+<li><a href="paper.pdf#page=59">Trace input with arbitrary gain</a> <span>p. 59</span></li>
+<li><a href="paper.pdf#page=60">Equal finite orders and reversibility</a> <span>p. 60</span></li>
+<li><a href="paper.pdf#page=64">Linearization and the spectral gap</a> <span>p. 64</span></li>
+<li><a href="paper.pdf#page=76">Sharp stability</a> <span>p. 76</span></li>
+<li><a href="paper.pdf#page=87">Optimal local constants</a> <span>p. 87</span></li>
+<li><a href="paper.pdf#page=89">Formalization and numerical checks</a> <span>p. 89</span></li>
+<li><a href="paper.pdf#page=90">Qubit approximation</a> <span>p. 90</span></li>
 </ul>
 <h2>Verification</h2>
-<p>The new classification in Section 11 is proved analytically. The Lean sources and checks are unchanged from version 2.0. The Lean proofs verify the comparison under explicit spectral and Gram hypotheses, consequences of the number-basis recurrences and selected matrix identities. The construction of the hypotheses and the analytic arguments for the channel theorems are in the paper. The <a href="lean/verification.txt">Lean record</a> lists twelve modules and the axiom dependencies of 115 declarations. The <a href="https://codeload.github.com/GhoulRabbit/bosonic-schatten-norms/zip/refs/tags/v3.0">version 3.0 archive</a> includes all proofs, four formula checks and a <a href="SHA256SUMS">file manifest</a>.</p>
+<p>Sections 11–15 are proved analytically. The Lean sources and checks are unchanged from version 2.0. The Lean proofs verify the comparison under explicit spectral and Gram hypotheses, consequences of the number-basis recurrences and selected matrix identities. The construction of the hypotheses and the analytic arguments for the channel theorems are in the paper. The <a href="lean/verification.txt">Lean record</a> lists twelve modules and the axiom dependencies of 115 declarations. The <a href="https://codeload.github.com/GhoulRabbit/bosonic-schatten-norms/zip/refs/tags/v4.0">version 4.0 archive</a> includes all proofs, four formula checks and a <a href="SHA256SUMS">file manifest</a>.</p>
 <section lang="zh"><h2>玻色高斯信道的最优输入与最小输出熵</h2>
-<p>玻色高斯信道和另一条信道一起使用时，让两端的输入纠缠起来，能提高输出与输入的 Schatten 范数之比吗？对任意有限模玻色高斯信道，联合最优值恰好等于各自最优值的乘积，两个指数都可以从 1 取到无穷大。另一端甚至可以是迹类之间任意非零有界完全正映射。单独优化高斯信道时，在高斯态中取上确界就够了。由此得到高斯信道与任意有限维量子信道的最小输出熵可加性。</p><p>第三版给出全部最优输入的分类。对于任意有限模式数的玻色高斯信道，高斯输入给出全部阶数的范数上确界。若实传递矩阵可逆、实噪声正定且 1 &lt; p &lt; q &lt; ∞，全部最优态恰为一个中心高斯态的位移。任意非零有限维完全正映射作为搭档时，所有最优算子都具有直积形式。</p></section>
-<footer><p>Zirun Nie (2026). Thermal maximizers and strong multiplicativity for bosonic Gaussian channels. Version 3.0, 27 December 2026. <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v3.0">v3.0</a></p>
-<p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v2.0">v2.0, 23 December 2026</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0">v1.0, 19 December 2026</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms">Repository</a></p>
-<p>I asked for explicit proofs and reproducible checks. I also asked that earlier results be revisited to address stronger questions about the same problem. Astra, an AI assistant from OpenAI, selected the channel problem, studied the literature, developed the proofs, including the equality argument in this revision, and wrote the manuscript and verification programs.</p></footer>
+<p>玻色高斯信道和另一条信道一起使用时，让两端的输入纠缠起来，能提高输出与输入的 Schatten 范数之比吗？对任意有限模玻色高斯信道，联合最优值恰好等于各自最优值的乘积，两个指数都可以从 1 取到无穷大。另一端甚至可以是迹类之间任意非零有界完全正映射。单独优化高斯信道时，在高斯态中取上确界就够了。由此得到高斯信道与任意有限维量子信道的最小输出熵可加性。</p><p>对任意有限模式的玻色高斯信道和 1 ≤ p &lt; q ≤ ∞，第四版判定范数何时有限且能达到，并列出全部最优算子。实噪声核须为辛子空间。增益核在 p &gt; 1 时须为零，在 p = 1 时须为辛子空间。这些条件合起来也充分。另给出有限等阶的取等判据、严格增阶时的直积分解和正定噪声下的尖锐稳定性估计。</p></section>
+<footer><p>Zirun Nie (2026). Thermal maximizers and strong multiplicativity for bosonic Gaussian channels. Version 4.0, 27 December 2026. <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v4.0">v4.0</a></p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v3.0">v3.0, 27 December 2026</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v2.0">v2.0, 23 December 2026</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0">v1.0, 19 December 2026</a> · <a href="https://github.com/GhoulRabbit/bosonic-schatten-norms">Repository</a></p>
+<p>I asked for explicit proofs and reproducible checks. In revising the earlier paper I asked for the different ranges of the norm and equality theorems to be made explicit and for the strongest extension consistent with the original results. This led to a separate study of arbitrary gains, trace endpoints, the geometry of singular noise and stability. Astra, an AI assistant from OpenAI, identified the problem, compared the literature, developed the proofs and wrote the manuscript and verification programs.</p></footer>
 </main></body></html>
