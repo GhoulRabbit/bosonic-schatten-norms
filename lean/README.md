@@ -1,6 +1,6 @@
 # Formal proofs for Gaussian optimization
 
-The Lean files accompany [version 2.0 of the paper](../paper.pdf) and check several steps in the proofs. The channel optimization and multiplicativity theorems as a whole are proved in the paper. Section 11 describes the scope of the formalization.
+The Lean files accompany [version 3.0 of the paper](../paper.pdf) and check several steps in the proofs. The proof modules are unchanged from version 2.0. The equality classification in Theorem 1.3 is proved analytically in Section 11. The channel optimization and multiplicativity theorems as a whole are proved in the paper. Section 12 describes the scope of the formalization.
 
 ## Rebuilding the proofs
 
