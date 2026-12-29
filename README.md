@@ -53,7 +53,7 @@ The comparison of reciprocal secants is due to [Yonglong Li, Theorem 7](https://
 
 ## Verification
 
-The Lean sources and the four checks are unchanged from version 2.0. Sections 11–15 are proved on paper.
+Versions 2.0, 3.0 and 4.0 of the paper shipped with the same 13 Lean source files and four Python checks. The port to Lean 4.37.1 updates six of the Lean files and leaves the four Python checks unchanged. Sections 11–15 are proved on paper.
 
 The Lean proofs verify the comparison under explicit spectral and Gram hypotheses, consequences of the number-basis recurrences and selected matrix identities. The construction of the hypotheses and the analytic arguments for the channel theorems are in the paper.
 

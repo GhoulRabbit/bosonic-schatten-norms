@@ -1,6 +1,6 @@
 # Formal proofs for Gaussian optimization
 
-The Lean files accompany [version 4.0 of the paper](../paper.pdf) and check several steps in the proofs. The proof modules are unchanged from version 2.0. The classification, compactness, singular cases and stability results in Sections 11–15 are analytic proofs. The channel optimization and multiplicativity theorems as a whole are proved in the paper. Section 16 describes the scope of the formalization.
+The Lean files accompany [version 4.0 of the paper](../paper.pdf) and check several steps in the proofs. The port to Lean 4.37.1 adapts six of the 13 modules distributed with versions 2.0 through 4.0 of the paper. All 115 audited declarations retain their original axiom dependencies. The classification, compactness, singular cases and stability results in Sections 11–15 are analytic proofs. The channel optimization and multiplicativity theorems as a whole are proved in the paper. Section 16 describes the scope of the formalization.
 
 [GaussianOpt.lean](GaussianOpt.lean) imports the twelve proof modules.
 
