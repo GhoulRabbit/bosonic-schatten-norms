@@ -13,6 +13,7 @@ theorem fraction_odds {a : ℝ} (ha : 0 < a) :
     (1 - fraction a) / fraction a = 1 / a := by
   unfold fraction
   field_simp
+  ring
 
 theorem odds_A (ht : 0 < θ) (hu : 0 < u) :
     (1 - faceA θ u) / faceA θ u = 1 / (u * slope θ u 1) :=
@@ -74,7 +75,7 @@ theorem face_one (θ : ℝ) : faceA θ 1 = θ / (1+θ) ∧ faceB θ 1 = θ / (1+
 theorem slope_symm (θ x y : ℝ) : slope θ x y = slope θ y x := by
   by_cases h : x = y
   · rw [h]
-  · rw [slope, if_neg h, slope, if_neg (Ne.symm h), ← neg_div_neg_eq, neg_sub, neg_sub]
+  · rw [slope, ite_eq_right h, slope, ite_eq_right (Ne.symm h), ← neg_div_neg_eq, neg_sub, neg_sub]
 
 theorem slope_scale (θ : ℝ) (hx : 0 < x) (hy : 0 < y) :
     slope θ x y = x^θ / x * slope θ (y/x) 1 := by
@@ -84,11 +85,11 @@ theorem slope_scale (θ : ℝ) (hx : 0 < x) (hy : 0 < y) :
     rw [slope_diag, div_self hne, slope_diag, Real.one_rpow, Real.rpow_sub_one hne]; ring
   · have eq := difference θ (y/x) 1
     rw [Real.div_rpow hy.le hx.le, Real.one_rpow] at eq
-    rw [slope_symm, slope, if_neg (Ne.symm h), div_eq_iff (sub_ne_zero.mpr (Ne.symm h))]
+    rw [slope_symm, slope, ite_eq_right (Ne.symm h), div_eq_iff (sub_ne_zero.mpr (Ne.symm h))]
     calc
       _ = x^θ * (y^θ / x^θ - 1) := by
         have hp := Real.rpow_pos_of_pos hx θ
         field_simp
-      _ = _ := by rw [← eq]; field_simp; ring
+      _ = _ := by rw [← eq]; field_simp
 
 end GaussianOpt

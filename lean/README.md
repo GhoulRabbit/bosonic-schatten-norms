@@ -2,19 +2,25 @@
 
 The Lean files accompany [version 4.0 of the paper](../paper.pdf) and check several steps in the proofs. The proof modules are unchanged from version 2.0. The classification, compactness, singular cases and stability results in Sections 11–15 are analytic proofs. The channel optimization and multiplicativity theorems as a whole are proved in the paper. Section 16 describes the scope of the formalization.
 
-## Rebuilding the proofs
+[GaussianOpt.lean](GaussianOpt.lean) imports the twelve proof modules.
 
-Use Lean 4.19.0 and mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With elan, Git and Python 3.11 or later on the path, run the following in this directory.
+## Lean 4.37.1
+
+13 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+All 115 axiom sets agree with the Lean 4.19.0 record.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 2 --report my-verification.txt
+python verify-4.37.1.py
 ```
 
-Alternatively, provide the matching dependency builds on `LEAN_PATH` and pass the Lean executable with `--lean`. The verifier copies the local sources to a fresh directory, builds all modules with warnings as errors and audits the named declarations with `#print axioms`. The ordinary library build is `lake build GaussianOpt`.
-
-The [verification record](verification.txt) includes source hashes for the twelve proof modules and [aggregate import](GaussianOpt.lean). The 74 named theorems and lemmas and 41 named definitions, structures and types, including abbreviations, depend only on subsets of `propext`, `Classical.choice` and `Quot.sound`. Automatically generated declarations are outside this count.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/429cd82e2a8177f6417955c05974b8990b3845b2).
 
 ## The comparison argument
 

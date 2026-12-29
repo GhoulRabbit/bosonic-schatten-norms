@@ -1,0 +1,709 @@
+{
+  "auditImports": [
+    "GaussianOpt.lean"
+  ],
+  "axiomChanges": {},
+  "axioms": {
+    "GaussianOpt.Channel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Face": [],
+    "GaussianOpt.Lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing.loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing.loss_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing.loss_embed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing.loss_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Pairing.norm_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.f": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.g": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.of_stationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.s": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.stationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.trial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Spectrum.trial_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.Square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.System": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.adjointChoi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.average_of_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.blocks_of_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.cancel_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.choi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.choi_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.compare_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.compare_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.compare_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.compare_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.comparison_system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.compression_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.dominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.dual_pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.eliminate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.empty_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.expand_units": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceA_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceA_invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceB_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.faceB_invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.face_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.face_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.first_vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.fock_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.force_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.fraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.fraction_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.fraction_odds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.group_choi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.grouped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.hessian_A": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.hessian_B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.inflated_pull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.insert_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.inverse_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.joint_pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.k_complement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.ladder_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.lift_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.lower": [],
+    "GaussianOpt.lower_raise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.modeWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.mode_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.mode_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.normal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.occ_induction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.odds_A": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.odds_B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.productMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.product_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.qf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.qf_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.qf_shift_down": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.qf_shift_up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.qf_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.raise": [],
+    "GaussianOpt.raise_inj": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.raise_lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.regularized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.root_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.secantComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_dual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.slope_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.square_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.stack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.stack_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.strictPositive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.thermal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.thermal_raise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.tr_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.unique_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.unitMat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.weight_dual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.weight_invert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.weight_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaussianOpt.weight_raise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "GaussianOpt/Choi.lean",
+      "sha256": "76aeb07128f556c6e5793a17ab00764909b14ae4d065464084e16c5215637abd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "GaussianOpt/Powers.lean",
+      "sha256": "15bded8cccf3c35369c7ff8378177e4e6b5290183fa0c89e601682e0dd15ee3c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "GaussianOpt/Fock.lean",
+      "sha256": "2e565ded9336f1174ae7cb94bed63d27e3f47ef0a2376e50fb4d33f078ddb0b4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "GaussianOpt/Forms.lean",
+      "sha256": "a4cd5b641b1fdd1e73013282f87564a40199c84e42f78ca5c572058b97ebbc5a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Powers.lean"
+      ],
+      "path": "GaussianOpt/Faces.lean",
+      "sha256": "9d5b1ba1c3c32957cc40fa2bdaac5a91c003d110c2c306dd9e2f7cb310c3327f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Forms.lean"
+      ],
+      "path": "GaussianOpt/Variational.lean",
+      "sha256": "31e2daa53ea813c2d4a9c682ae0bf5ea283cc9491d022c555bf7fa33aefe77cb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Faces.lean"
+      ],
+      "path": "GaussianOpt/Entries.lean",
+      "sha256": "2d73e89476e2003e5f4b5dceda6df297225a1c5e0640a5dc737cc0b33783ce61",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Variational.lean"
+      ],
+      "path": "GaussianOpt/Comparison.lean",
+      "sha256": "056aa6f03b2794a8f2345342d6d8911b6b8ba96815f0a1426cc29b7f9b624bf9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Entries.lean"
+      ],
+      "path": "GaussianOpt/Mode.lean",
+      "sha256": "945f43b1bdbf2fa7e52aecba9703b8f62aa69dc590c9b6545b76671134934c1d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Comparison.lean"
+      ],
+      "path": "GaussianOpt/Forcing.lean",
+      "sha256": "1bdd14911183e7c3b97f27a40d1752673376fdb68af00882c333fbc9b99139a1",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Forcing.lean"
+      ],
+      "path": "GaussianOpt/Lifting.lean",
+      "sha256": "1766f78d4f162af8bb49bfc1e31b9df5eace5990df0616868564e0b5f28dfad8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Fock.lean",
+        "GaussianOpt/Lifting.lean"
+      ],
+      "path": "GaussianOpt/Uniqueness.lean",
+      "sha256": "c0771652459c242c74104f1231167d01c489e56d3bbd2967f3c8d3952e24f0ba",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "GaussianOpt/Choi.lean",
+        "GaussianOpt/Mode.lean",
+        "GaussianOpt/Uniqueness.lean"
+      ],
+      "path": "GaussianOpt.lean",
+      "sha256": "15f526ac3d90495f05a12dd5885ebaff4438caf7d612d426f5bc5b79f1d48452",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "4.0",
+  "previousCommit": "429cd82e2a8177f6417955c05974b8990b3845b2",
+  "priorAxiomCount": 115,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 13,
+  "warningCount": 0
+}

@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Matrix.Kronecker
-import Mathlib.Data.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.Ring
 
 noncomputable section
@@ -71,7 +71,7 @@ def grouped (C : Square (I × J)) (D : Square (K × L)) :
 def productMap (P : Channel I J) (R : Channel K L) : Channel (I × K) (J × L) where
   toFun A := ∑ a, ∑ b, A a b • (P (unitMat a.1 b.1) ⊗ₖ R (unitMat a.2 b.2))
   map_add' A B := by simp only [Matrix.add_apply, add_smul, Finset.sum_add_distrib]
-  map_smul' t A := by simp only [Matrix.smul_apply, smul_eq_mul, MulAction.mul_smul, Finset.smul_sum,
+  map_smul' t A := by simp only [Matrix.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum,
     RingHom.id_apply]
 
 omit [Fintype J] [Fintype L] [DecidableEq J] in

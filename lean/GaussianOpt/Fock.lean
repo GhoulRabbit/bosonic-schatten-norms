@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Module.Basic
@@ -30,7 +30,7 @@ theorem raise_lower (i : ι) (n : ι → ℕ) (h : n i ≠ 0) : raise i (lower i
   funext j
   by_cases hj : j = i
   · subst j
-    simp only [raise, lower, if_true]
+    simp only [raise, lower, ite_true]
     exact Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr h)
   · simp [raise, lower, hj]
 
@@ -53,7 +53,7 @@ theorem occ_induction (p : (ι → ℕ) → Prop) (h0 : p 0)
   suffices h : ∀ k : ℕ, ∀ m : ι → ℕ, (∑ j, m j) = k → p m from h _ n rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro m hk
     by_cases hm : ∀ i, m i = 0
     · have ez : m = 0 := funext hm
@@ -99,7 +99,7 @@ theorem fock_blocks [StarAddMonoid V] (z : ι → ℝ) (Y : (ι → ℕ) → (ι
       simp [he, thermal]
     · obtain ⟨i, hi⟩ := not_forall.mp hm
       have hne : (0 : ι → ℕ) ≠ m := fun h => hi (congrFun h.symm i)
-      rw [if_neg hne, ha]
+      rw [ite_eq_right hne, ha]
       have hz := empty_column hy i (lower i m) 0 rfl
       rw [raise_lower i m hi] at hz
       rw [hz, star_zero]
@@ -110,7 +110,7 @@ theorem fock_blocks [StarAddMonoid V] (z : ι → ℝ) (Y : (ι → ℕ) → (ι
         intro he
         have h := congrFun he i
         simp [raise, hm] at h
-      rw [if_neg hne, empty_column hy i n m hm]
+      rw [ite_eq_right hne, empty_column hy i n m hm]
     · generalize hb : lower i m = b
       have he := raise_lower i m hm
       rw [hb] at he
@@ -122,7 +122,7 @@ theorem fock_blocks [StarAddMonoid V] (z : ι → ℝ) (Y : (ι → ℕ) → (ι
       · next hn =>
         subst n
         rw [thermal_raise, smul_smul, smul_smul]
-        simp only [raise, if_true, Nat.cast_add, Nat.cast_one]
+        simp only [raise, ite_true, Nat.cast_add, Nat.cast_one]
         congr 1
         ring
       · simp

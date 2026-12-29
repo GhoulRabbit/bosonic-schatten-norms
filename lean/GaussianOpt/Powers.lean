@@ -20,21 +20,21 @@ def fraction (x : ℝ) : ℝ := x / (1+x)
 
 variable {θ a b : ℝ}
 
-theorem slope_diag (θ x : ℝ) : slope θ x x = θ * x ^ (θ - 1) := if_pos rfl
+theorem slope_diag (θ x : ℝ) : slope θ x x = θ * x ^ (θ - 1) := ite_eq_left rfl
 
 theorem difference (θ a b : ℝ) :
     slope θ a b * (a - b) = a ^ θ - b ^ θ := by
   by_cases h : a = b
   · subst b; simp
-  · rw [slope, if_neg h, div_mul_cancel₀ _ (sub_ne_zero.mpr h)]
+  · rw [slope, ite_eq_right h, div_mul_cancel₀ _ (sub_ne_zero.mpr h)]
 
 theorem slope_pos (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
     0 < slope θ a b := by
   rcases lt_trichotomy a b with h | h | h
-  · rw [slope, if_neg h.ne]
+  · rw [slope, ite_eq_right h.ne]
     exact div_pos_of_neg_of_neg (sub_neg.mpr (Real.rpow_lt_rpow ha.le h ht)) (sub_neg.mpr h)
   · subst b; rw [slope_diag]; positivity
-  · rw [slope, if_neg h.ne']
+  · rw [slope, ite_eq_right h.ne']
     exact div_pos (sub_pos.mpr (Real.rpow_lt_rpow hb.le h ht)) (sub_pos.mpr h)
 
 theorem weight_pos (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
@@ -50,7 +50,7 @@ theorem slope_dual (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
       Real.rpow_rpow_inv ha.le ht.ne', Real.rpow_sub_one ha.ne']
     field_simp
   · have h' := (Real.rpow_left_inj ha.le hb.le ht.ne').not.mpr h
-    rw [slope, if_neg h', slope, if_neg h, Real.rpow_rpow_inv ha.le ht.ne',
+    rw [slope, ite_eq_right h', slope, ite_eq_right h, Real.rpow_rpow_inv ha.le ht.ne',
       Real.rpow_rpow_inv hb.le ht.ne', inv_div]
 
 theorem slope_invert (θ : ℝ) (ha : 0 < a) (hb : 0 < b) :
@@ -61,10 +61,9 @@ theorem slope_invert (θ : ℝ) (ha : 0 < a) (hb : 0 < b) :
   · subst b
     rw [slope_diag, slope_diag, Real.inv_rpow ha.le, Real.rpow_sub_one ha.ne']
     field_simp
-    ring
   · have h1 := sub_ne_zero.mpr h
     have h2 : a⁻¹ - b⁻¹ ≠ 0 := sub_ne_zero.mpr (inv_injective.ne h)
-    rw [slope, if_neg (inv_injective.ne h), div_eq_iff h2, slope, if_neg h,
+    rw [slope, ite_eq_right (inv_injective.ne h), div_eq_iff h2, slope, ite_eq_right h,
       Real.inv_rpow ha.le, Real.inv_rpow hb.le]
     field_simp
     ring
@@ -75,7 +74,7 @@ theorem weight_dual (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
   have hy := slope_dual ht hb one_pos
   rw [Real.one_rpow] at hx hy
   rw [weight, weight, hx, hy, slope_dual ht ha hb]
-  simp only [inv_div, div_inv_eq_mul, ← mul_inv, div_eq_mul_inv, mul_comm]
+  simp only [← mul_inv, div_eq_mul_inv, mul_comm]
 
 theorem weight_invert (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
     weight θ a⁻¹ b⁻¹ = weight θ a b := by
@@ -87,7 +86,6 @@ theorem weight_invert (ht : 0 < θ) (ha : 0 < a) (hb : 0 < b) :
   simp only [inv_one, Real.one_rpow, mul_one] at hx hy
   rw [weight, weight, hx, hy, slope_invert θ ha hb]
   field_simp
-  ring
 
 theorem fraction_flip {x : ℝ} (h : 0 < x) :
     fraction x + fraction x⁻¹ = 1 := by

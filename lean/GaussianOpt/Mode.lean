@@ -64,7 +64,7 @@ theorem square_weight {z d : ℝ} (hz : 0 < z) (hz' : z < 1)
     rw [Real.sqrt_div hb.le, Real.sqrt_mul hb.le, inv_div]
     have hr := Real.sqrt_pos.mpr hb
     field_simp
-    rw [mul_comm (Real.sqrt (normal z d)) _, mul_assoc, ← pow_two, Real.sq_sqrt hb.le]
+    exact Real.sq_sqrt hb.le
 
 theorem mode_row {ι : Type*} [Fintype ι] {z d : ℝ}
     (hz : 0 < z) (hz' : z < 1) (hd' : d < 1)

@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026 · Version
 
 [Paper, 99 pages](paper.pdf) · [Source](paper.tex) · [Research page](https://ghoulrabbit.github.io/bosonic-schatten-norms/) · [v4.0](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v4.0) · [v3.0](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v3.0) · [v2.0](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v2.0) · [v1.0](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/v1.0) · [Lean verification](lean/README.md)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/bosonic-schatten-norms/tree/429cd82e2a8177f6417955c05974b8990b3845b2). The manuscript remains at version 4.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Attainment and sharp stability
 
 Which inputs attain the Schatten norm of a bosonic Gaussian channel?
@@ -55,7 +57,7 @@ The Lean sources and the four checks are unchanged from version 2.0. Sections 11
 
 The Lean proofs verify the comparison under explicit spectral and Gram hypotheses, consequences of the number-basis recurrences and selected matrix identities. The construction of the hypotheses and the analytic arguments for the channel theorems are in the paper.
 
-See the [Lean 4.19.0 instructions](lean/README.md) and [recorded results](lean/verification.txt). Compile paper.tex with XeLaTeX, Times New Roman and TeX Gyre Termes Math. From a clean directory run XeLaTeX three times to stabilize the references.
+See the [Lean 4.37.1 instructions](lean/README.md) and [recorded results](lean/verification-4.37.1.json). Compile paper.tex with XeLaTeX, Times New Roman and TeX Gyre Termes Math. From a clean directory run XeLaTeX three times to stabilize the references.
 
 Run the following from the repository root with assertions enabled. The first two scripts use standard Python. The last two also require NumPy, tested with version 2.3.5.
 
@@ -66,7 +68,7 @@ python gram_tests.py
 python pairings.py
 ~~~
 
-The [expected output](checks.txt) includes exact tests of the one-mode formulas, spin weights and divided differences, followed by numerical Gram, Choi and ladder tests. The [manifest](SHA256SUMS) records the SHA-256 hashes of the files.
+The [expected output](checks.txt) includes exact tests of the one-mode formulas, spin weights and divided differences, followed by numerical Gram, Choi and ladder tests. The [Original checksums](https://github.com/GhoulRabbit/bosonic-schatten-norms/blob/429cd82e2a8177f6417955c05974b8990b3845b2/SHA256SUMS) records the SHA-256 hashes of the files.
 
 ## 玻色高斯信道的最优输入与最小输出熵
 

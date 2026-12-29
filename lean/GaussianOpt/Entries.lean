@@ -17,7 +17,6 @@ theorem hessian_A (ht : 0 < θ) (hx : 0 < x) (hy : 0 < y) :
   have hd := slope_pos ht h one_pos
   rw [odds_A ht h, slope_scale θ hx hy]
   field_simp
-  ring
 
 theorem hessian_B (ht : 0 < θ) (hx : 0 < x) (hy : 0 < y) :
     (1 - faceB θ (y/x)) / faceB θ (y/x) = y^θ / x / slope θ x y := by
@@ -39,7 +38,6 @@ theorem transition (ht : 0 < θ) (hx : 0 < x) (hz : 0 < z) (hlt : z < 1) :
     linarith only [hg]
   rw [weight, ← difference θ x z, he]
   field_simp
-  ring
 
 theorem ladder_entry (ht : 0 < θ) (hx : 0 < x) (hy : 0 < y)
     (hz : 0 < z) (hlt : z < 1) :
@@ -60,13 +58,12 @@ theorem ladder_entry (ht : 0 < θ) (hx : 0 < x) (hy : 0 < y)
       rw [transition ht h hz hlt]
       generalize (y/x - z) / (1-z) = t
       field_simp
-      ring
 
 theorem mode_coeff (ht : 0 < θ) (hz : 0 < z) (hlt : z < 1) :
     (1 - faceA θ z⁻¹) / faceA θ z⁻¹ = z^θ*(1-z)/(1-z^θ) ∧
     (1 - faceB θ z⁻¹) / faceB θ z⁻¹ = (1-z)/(z*(1-z^θ)) := by
   have hd : slope θ z 1 = (1-z^θ)/(1-z) := by
-    rw [slope, if_neg hlt.ne, Real.one_rpow, ← neg_div_neg_eq, neg_sub, neg_sub]
+    rw [slope, ite_eq_right hlt.ne, Real.one_rpow, ← neg_div_neg_eq, neg_sub, neg_sub]
   have hn := sub_ne_zero.mpr hlt.ne'
   have hp := sub_ne_zero.mpr (Real.rpow_lt_one hz.le hlt ht).ne'
   rw [faceA_invert θ hz, faceB_invert θ hz, odds_A ht hz, odds_B ht hz, hd]
